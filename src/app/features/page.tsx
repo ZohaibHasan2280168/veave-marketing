@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ChevronRight,
   ArrowRight,
@@ -15,7 +14,6 @@ import {
   CheckSquare,
   ShieldCheck,
   DollarSign,
-  Sliders,
   MessageSquare,
   HardDrive,
   Smartphone,
@@ -39,7 +37,6 @@ const ICON_MAP: Record<string, typeof Globe> = {
   CheckSquare,
   ShieldCheck,
   DollarSign,
-  Sliders,
   MessageSquare,
   HardDrive,
   Smartphone,
@@ -53,31 +50,32 @@ export default function FeaturesIndexPage() {
 
       <main className="flex-1">
         {/* Header */}
-        <section className="bg-[#122a38] text-white py-16 border-b border-white/[0.08]">
+        <section className="bg-[#0e2230] text-white py-16 border-b border-white/[0.08]">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#8fa9bb] mb-4">
-              <Link href="/" className="hover:text-white transition-colors">
+              <a href="/" className="hover:text-white transition-colors">
                 Home
-              </Link>
+              </a>
               <ChevronRight className="size-3.5 stroke-[1.5]" />
               <span className="text-white">Platform modules</span>
             </div>
 
             <div className="max-w-3xl flex flex-col items-start gap-3">
               <span className="font-mono text-xs text-[#9cc4ff]">Complete business OS</span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.02em] text-white leading-[1.12]">
-                Eighteen connected modules for storefront, CRM, operations and books
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-white leading-[1.12]">
+                Seventeen connected modules for storefront, CRM, operations and books
               </h1>
               <p className="text-base text-[#c6d6e1] leading-relaxed">
                 Every module reads from the same workspace database under subdomain-isolated
-                multi-tenancy—from public website and lead capture to Google Meet scheduling, order
-                pipelines, financial records, and Paddle Billing.
+                multi-tenancy—from public website and lead capture to video meeting scheduling,
+                order pipelines, Private Document Vault, financial records, and subscription
+                billing.
               </p>
             </div>
           </div>
         </section>
 
-        {/* 3 Pillars & 18 Modules */}
+        {/* 3 Pillars & 17 Modules */}
         <section className="py-16 px-4 sm:px-6 bg-[#f3f6f8]">
           <div className="mx-auto w-full max-w-7xl flex flex-col gap-16">
             {PLATFORM_PILLARS.map((pillar) => (
@@ -85,7 +83,7 @@ export default function FeaturesIndexPage() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e3eaef] pb-4">
                   <div className="flex flex-col gap-1">
                     <span className="font-mono text-xs text-[#0e6bfd]">Pillar {pillar.number}</span>
-                    <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.015em] text-[#16303f]">
+                    <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.015em] text-[#16303f]">
                       {pillar.title}
                     </h2>
                     <p className="text-sm text-[#587080] max-w-2xl">{pillar.description}</p>
@@ -99,10 +97,10 @@ export default function FeaturesIndexPage() {
                   {pillar.tools.map((tool) => {
                     const Icon = ICON_MAP[tool.iconName] || Globe;
                     return (
-                      <Link
+                      <a
                         key={tool.slug}
                         href={`/features/${tool.slug}`}
-                        className="group flex flex-col justify-between rounded-xl border border-[#e3eaef] bg-white p-6 hover:border-[#cbd5e1] transition-colors"
+                        className="group flex flex-col justify-between rounded-xl border border-[#e3eaef] bg-white p-6 hover:border-[#0e6bfd]/40 transition-colors"
                       >
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
@@ -127,7 +125,7 @@ export default function FeaturesIndexPage() {
                           <span>Inspect module</span>
                           <ArrowRight className="size-3.5 stroke-[1.5]" />
                         </div>
-                      </Link>
+                      </a>
                     );
                   })}
                 </div>
@@ -137,28 +135,27 @@ export default function FeaturesIndexPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 px-4 sm:px-6 bg-[#122a38] text-white border-t border-white/[0.08]">
+        <section className="py-16 px-4 sm:px-6 bg-[#0e2230] text-white border-t border-white/[0.08]">
           <div className="mx-auto w-full max-w-4xl text-center flex flex-col items-center gap-5">
-            <h2 className="text-2xl sm:text-3xl font-medium">
-              All 18 modules included in one multi-tenant workspace
+            <h2 className="text-2xl sm:text-3xl font-semibold">
+              All 17 modules included in one multi-tenant workspace
             </h2>
             <p className="text-sm text-[#c6d6e1] max-w-xl">
-              Start your 14-day free trial via Paddle Billing ($0.00 due today) or sign in to an
-              existing workspace.
+              Start your 14-day free trial ($0.00 due today) or sign in to an existing workspace.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link
+              <a
                 href="/signup"
                 className="inline-flex h-10 items-center rounded-lg bg-[#0e6bfd] px-5 text-sm font-medium text-white hover:bg-[#0b5ad9] transition-colors"
               >
                 Start 14-day free trial
-              </Link>
-              <Link
+              </a>
+              <a
                 href="/pricing"
                 className="inline-flex h-10 items-center rounded-lg border border-white/[0.14] bg-[#1a3546] px-5 text-sm font-medium text-white hover:bg-[#214156] transition-colors"
               >
                 Compare pricing plans
-              </Link>
+              </a>
             </div>
           </div>
         </section>

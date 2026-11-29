@@ -11,7 +11,6 @@ import {
   HardDrive,
   Lock,
   DollarSign,
-  Sliders,
 } from "lucide-react";
 
 interface PillarVisualCardProps {
@@ -28,11 +27,10 @@ export default function PillarVisualCard({ pillarNumber }: PillarVisualCardProps
             <Globe className="size-3.5 text-[#9cc4ff]" />
             storefront &amp; crm sync
           </span>
-          <span className="text-[#4cc38a]">DNS Active</span>
+          <span className="text-[#4cc38a]">Domain Active</span>
         </div>
 
         <div className="space-y-2.5">
-          {/* Mini Public Quote -> Lead */}
           <div className="rounded-lg bg-[#091823] border border-white/[0.08] p-2.5 flex items-center justify-between">
             <div>
               <div className="text-[11px] font-medium">Public Price Estimator</div>
@@ -45,17 +43,16 @@ export default function PillarVisualCard({ pillarNumber }: PillarVisualCardProps
             </span>
           </div>
 
-          {/* Mini Google Meet + Reviews */}
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-lg bg-white/[0.05] border border-white/[0.08] p-2.5 space-y-1">
               <Video className="size-3.5 text-[#9cc4ff]" />
-              <div className="text-[10px] font-medium">Google Meet</div>
-              <div className="text-[9px] text-[#8ba5b8] font-mono">Auto .ics links</div>
+              <div className="text-[10px] font-medium">Video Meetings</div>
+              <div className="text-[9px] text-[#8ba5b8] font-mono">Calendar sync</div>
             </div>
             <div className="rounded-lg bg-white/[0.05] border border-white/[0.08] p-2.5 space-y-1">
               <Star className="size-3.5 text-[#fbbf24] fill-[#fbbf24]" />
               <div className="text-[10px] font-medium tabular-nums">4.9 ★ Reviews</div>
-              <div className="text-[9px] text-[#8ba5b8] font-mono">Google Places</div>
+              <div className="text-[9px] text-[#8ba5b8] font-mono">Verified ratings</div>
             </div>
           </div>
         </div>
@@ -114,8 +111,8 @@ export default function PillarVisualCard({ pillarNumber }: PillarVisualCardProps
       <div className="pointer-events-none absolute top-0 left-6 right-6 h-px edge-highlight opacity-75" />
       <div className="flex items-center justify-between text-[10px] font-mono text-[#9cb3c3] pb-2.5 mb-3 border-b border-white/[0.08]">
         <span className="inline-flex items-center gap-1.5">
-          <Sliders className="size-3.5 text-[#9cc4ff]" />
-          ledger, r2 vault &amp; 2fa
+          <HardDrive className="size-3.5 text-[#9cc4ff]" />
+          ledger, private vault &amp; security
         </span>
         <span className="inline-flex items-center gap-1 text-[#4cc38a]">
           <Lock className="size-3" />
@@ -141,10 +138,10 @@ export default function PillarVisualCard({ pillarNumber }: PillarVisualCardProps
           <div className="flex items-center gap-2">
             <HardDrive className="size-3.5 text-[#9cc4ff]" />
             <span className="font-mono text-[10px] text-[#dbe7f0]">
-              weave-private/tenants/&#123;slug&#125;/
+              private-vault/tenants/&#123;slug&#125;/
             </span>
           </div>
-          <span className="font-mono text-[9px] text-[#9cc4ff]">R2 Vault</span>
+          <span className="font-mono text-[9px] text-[#9cc4ff]">Private Vault</span>
         </div>
       </div>
     </div>

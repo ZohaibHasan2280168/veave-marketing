@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { Check, ArrowRight, HelpCircle, CreditCard, ShieldCheck, Clock } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -12,6 +11,7 @@ import {
   type TrialConfiguration,
 } from "@/lib/veaveApi";
 import { formatMoneyFromMinor, previewLocalizedPrices } from "@/lib/paddle";
+import { GLOBAL_COUNTRIES, detectBrowserCountryAndLocation } from "@/lib/globalCountries";
 
 const FALLBACK_PLANS: CommercialPlan[] = [
   {
@@ -32,9 +32,9 @@ const FALLBACK_PLANS: CommercialPlan[] = [
     popular: false,
     features: [
       "4 Production Departments & 1 Location",
-      "Up to 10 Staff Accounts with Custom Role ACLs",
+      "Up to 10 Staff Accounts",
       "150 Active Orders & Full CRM Leads / Customers",
-      "10 GB Cloudflare R2 Private Document & Media Storage",
+      "10 GB Private Document Vault Storage",
       "Visual Storefront Builder (3 Pages & 2 Themes)",
       "Real-Time Team Chat, Kanban Tasks & Financial Ledger",
     ],
@@ -69,7 +69,7 @@ const FALLBACK_PLANS: CommercialPlan[] = [
     planId: "PROFESSIONAL",
     name: "Professional",
     description:
-      "Complete CRM, Google Meet & Reviews integrations, and multi-department operations for scaling companies.",
+      "Complete CRM, Calendar & Reviews integrations, and multi-department operations for scaling companies.",
     price: 79,
     annualPrice: 790,
     trialDays: 14,
@@ -82,12 +82,13 @@ const FALLBACK_PLANS: CommercialPlan[] = [
     themesLimit: 6,
     popular: true,
     features: [
-      "12 Production Departments & 3 Locations",
-      "Up to 35 Staff Accounts & All 7 Role Presets",
+      "12 Departments & 3 Business Locations",
+      "Up to 35 Staff Accounts",
       "1,000 Active Orders, Opportunities & Counter-Proposals",
-      "50 GB Cloudflare R2 Private Document & Media Storage",
-      "Google Calendar, Google Meet & Places Reviews Sync",
-      "Website Builder: Custom Logo, 5 Pages & 6 Themes",
+      "50 GB Private Document Vault Storage",
+      "Calendar, Video Meetings & Google Reviews Sync",
+      "Visual Storefront Builder (5 Pages & 6 Curated Themes)",
+      "Priority Chat & Email Support",
     ],
     activeMonthlyPrice: {
       _id: "pro-m",
@@ -100,7 +101,7 @@ const FALLBACK_PLANS: CommercialPlan[] = [
       trialDays: 14,
       requiresCardOnTrial: true,
       isActiveForNew: true,
-      overrides: [{ countryCode: "PK", currency: "USD", amountMinor: 2900 }],
+      overrides: [{ countryCode: "PK", currency: "USD", amountMinor: 3900 }],
     },
     activeYearlyPrice: {
       _id: "pro-y",
@@ -113,14 +114,14 @@ const FALLBACK_PLANS: CommercialPlan[] = [
       trialDays: 14,
       requiresCardOnTrial: true,
       isActiveForNew: true,
-      overrides: [{ countryCode: "PK", currency: "USD", amountMinor: 29000 }],
+      overrides: [{ countryCode: "PK", currency: "USD", amountMinor: 39000 }],
     },
   },
   {
     planId: "ENTERPRISE",
     name: "Enterprise",
     description:
-      "High-volume multi-site operations requiring custom domains, white-labeling, and dedicated SLAs.",
+      "High-volume multi-site operations requiring custom domains, white-label branding, and maximum capacity.",
     price: 249,
     annualPrice: 2490,
     trialDays: 14,
@@ -133,10 +134,10 @@ const FALLBACK_PLANS: CommercialPlan[] = [
     themesLimit: 20,
     popular: false,
     features: [
-      "Unlimited Departments, Staff & Active Orders",
+      "Unlimited Departments, Staff Accounts & Active Orders",
       "Up to 10 Business Locations",
-      "500 GB Cloudflare R2 Private Document & Media Storage",
-      "Custom Domain Connection (DNS Verification) & White-Label",
+      "500 GB Private Document Vault Storage",
+      "Custom Domain Connection & Custom Logo",
       "All Storefront Themes & Unlimited Pages",
       "Dedicated Account Lead & Custom SLA",
     ],
@@ -151,7 +152,7 @@ const FALLBACK_PLANS: CommercialPlan[] = [
       trialDays: 14,
       requiresCardOnTrial: true,
       isActiveForNew: true,
-      overrides: [{ countryCode: "PK", currency: "USD", amountMinor: 9900 }],
+      overrides: [{ countryCode: "PK", currency: "USD", amountMinor: 12900 }],
     },
     activeYearlyPrice: {
       _id: "ent-y",
@@ -164,7 +165,7 @@ const FALLBACK_PLANS: CommercialPlan[] = [
       trialDays: 14,
       requiresCardOnTrial: true,
       isActiveForNew: true,
-      overrides: [{ countryCode: "PK", currency: "USD", amountMinor: 99000 }],
+      overrides: [{ countryCode: "PK", currency: "USD", amountMinor: 129000 }],
     },
   },
 ];
@@ -184,6 +185,9 @@ export default function PricingPage() {
 
   useEffect(() => {
     let active = true;
+    detectBrowserCountryAndLocation().then(({ country }) => {
+      if (active) setCountryCode(country.code);
+    });
     fetchPublicPlans().then((res) => {
       if (!active || !res) return;
       if (res.plans.length > 0) setPlans(res.plans);
@@ -194,7 +198,6 @@ export default function PricingPage() {
     };
   }, []);
 
-  // Live Paddle.PricePreview lookup whenever plans or countryCode change
   useEffect(() => {
     let active = true;
     const priceIds = plans
@@ -243,13 +246,13 @@ export default function PricingPage() {
 
       <main className="flex-1">
         {/* Header */}
-        <section className="bg-[#122a38] text-white py-16 border-b border-white/[0.08]">
+        <section className="bg-[#0e2230] text-white py-16 border-b border-white/[0.08]">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 text-center flex flex-col items-center gap-4">
-            <span className="inline-flex items-center gap-2 rounded-md border border-white/[0.1] bg-[#0d1f2b] px-3 py-1 font-mono text-xs text-[#9cc4ff]">
-              <span>Paddle Billing · {trialConfig.durationDays}-day free trial on every plan</span>
+            <span className="inline-flex items-center gap-2 rounded-md border border-white/[0.1] bg-[#091823] px-3 py-1 font-mono text-xs text-[#9cc4ff]">
+              <span>Subscription Billing · {trialConfig.durationDays}-day free trial on every plan</span>
             </span>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.02em] text-white leading-[1.12] max-w-3xl">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-white leading-[1.12] max-w-3xl">
               Complete CRM, storefront and operations software on one subscription
             </h1>
 
@@ -264,7 +267,7 @@ export default function PricingPage() {
         {/* Controls & Pricing Cards Grid */}
         <section className="py-16 px-4 sm:px-6 bg-[#f3f6f8] border-b border-[#e3eaef]">
           <div className="mx-auto w-full max-w-7xl space-y-8">
-            {/* Frequency Toggle & Country Selector */}
+            {/* Frequency Toggle & Global Country Selector */}
             <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#e3eaef] rounded-xl p-4">
               <div className="inline-flex rounded-lg border border-[#e3eaef] bg-[#f3f6f8] p-1 text-xs">
                 {[
@@ -287,16 +290,17 @@ export default function PricingPage() {
               </div>
 
               <div className="flex items-center gap-2.5 text-xs">
-                <span className="text-[#587080]">Billing region:</span>
+                <span className="text-[#587080]">Billing country / region:</span>
                 <select
                   value={countryCode}
                   onChange={(e) => setCountryCode(e.target.value)}
                   className="h-9 px-3 rounded-lg border border-[#e3eaef] bg-[#f8fafc] text-xs font-medium text-[#16303f] focus:border-[#0e6bfd] focus:outline-hidden"
                 >
-                  <option value="PK">Pakistan (PK regional rate)</option>
-                  <option value="US">United States / Global (Standard USD)</option>
-                  <option value="GB">United Kingdom (Global USD)</option>
-                  <option value="AE">United Arab Emirates (Global USD)</option>
+                  {GLOBAL_COUNTRIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.name} ({c.code})
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -347,7 +351,7 @@ export default function PricingPage() {
                         {hasRegionalDiscount && (
                           <div className="text-xs text-[#587080] mt-1 font-mono tabular-nums">
                             <span className="line-through mr-1.5">{globalFormatted}</span>
-                            <span className="text-[#16a34a]">PK regional override applied</span>
+                            <span className="text-[#16a34a]">Regional rate applied</span>
                           </div>
                         )}
                         <div className="text-xs text-[#0e6bfd] font-mono tabular-nums mt-1.5">
@@ -369,7 +373,7 @@ export default function PricingPage() {
                     </div>
 
                     <div className="pt-6 mt-6 border-t border-[#e3eaef]">
-                      <Link
+                      <a
                         href={`/signup?plan=${encodeURIComponent(plan.planId)}&interval=${interval}&country=${countryCode}`}
                         className={`w-full h-10 inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors ${
                           plan.popular
@@ -379,14 +383,14 @@ export default function PricingPage() {
                       >
                         <span>Start {plan.trialDays || trialConfig.durationDays}-day free trial</span>
                         <ArrowRight className="size-4 stroke-[1.5]" />
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            {/* Trial & Paddle Billing Assurance Row */}
+            {/* Trial & Subscription Assurance Row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="rounded-xl border border-[#e3eaef] bg-white p-5 flex items-start gap-3">
                 <Clock className="size-[18px] stroke-[1.5] text-[#0e6bfd] shrink-0 mt-0.5" />
@@ -397,8 +401,8 @@ export default function PricingPage() {
                   <p className="text-[#587080] leading-relaxed tabular-nums">
                     Trial workspaces include up to {trialConfig.maxUsers} staff,{" "}
                     {trialConfig.maxDepartments} departments, {trialConfig.maxOrders} orders, and{" "}
-                    {trialConfig.storageMb} MB R2 storage. Full plan quotas unlock automatically
-                    when the trial converts.
+                    {trialConfig.storageMb} MB Private Document Vault storage. Full plan quotas
+                    unlock automatically when the trial converts.
                   </p>
                 </div>
               </div>
@@ -406,10 +410,10 @@ export default function PricingPage() {
               <div className="rounded-xl border border-[#e3eaef] bg-white p-5 flex items-start gap-3">
                 <CreditCard className="size-[18px] stroke-[1.5] text-[#0e6bfd] shrink-0 mt-0.5" />
                 <div className="text-xs space-y-1">
-                  <div className="font-medium text-[#16303f]">Paddle Merchant of Record</div>
+                  <div className="font-medium text-[#16303f]">Global Cards &amp; Tax Invoices</div>
                   <p className="text-[#587080] leading-relaxed">
-                    International Visa, Mastercard, and local payment methods processed by Paddle
-                    with automated tax/VAT compliance and downloadable PDF receipts.
+                    International Visa, Mastercard, and local payment methods with automated tax/VAT
+                    compliance and downloadable PDF receipts.
                   </p>
                 </div>
               </div>

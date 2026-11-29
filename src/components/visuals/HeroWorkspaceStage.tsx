@@ -38,7 +38,7 @@ interface HeroTab {
 const HERO_TABS: HeroTab[] = [
   { id: "crm-overview", label: "Executive CRM", route: "atlas.veave.systemic.pk/dashboard", icon: BarChart3 },
   { id: "storefront", label: "Storefront", route: "atlas.veave.systemic.pk/website", icon: Globe },
-  { id: "deals", label: "CRM & Meet", route: "atlas.veave.systemic.pk/opportunities", icon: Briefcase },
+  { id: "deals", label: "CRM & Meetings", route: "atlas.veave.systemic.pk/opportunities", icon: Briefcase },
   { id: "operations", label: "Orders & Floor", route: "atlas.veave.systemic.pk/floor-plan", icon: LayoutGrid },
 ];
 
@@ -59,7 +59,6 @@ export default function HeroWorkspaceStage() {
   const activeTab = HERO_TABS[activeIndex];
   const activeTheme = STOREFRONT_THEMES[themeIdx];
 
-  // Auto-tour across all 4 pillars unless user hovers or pauses
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
@@ -68,7 +67,6 @@ export default function HeroWorkspaceStage() {
     return () => clearInterval(timer);
   }, [isPaused]);
 
-  // Subtle 3D mouse-driven perspective tilt (smooth springs, no jank)
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [2.4, -2.4]), { stiffness: 160, damping: 24 });
@@ -76,7 +74,6 @@ export default function HeroWorkspaceStage() {
   const calloutShiftX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), { stiffness: 140, damping: 22 });
   const calloutShiftY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-6, 6]), { stiffness: 140, damping: 22 });
 
-  // Scroll-linked parallax for layered callout cards (replaces cheap infinite bounce)
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ["start end", "end start"],
@@ -140,7 +137,6 @@ export default function HeroWorkspaceStage() {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="relative rounded-2xl border border-white/[0.14] bg-[#091823] p-2.5 sm:p-3.5 shadow-[0_32px_70px_-16px_rgba(4,12,19,0.8)]"
       >
-        {/* Specular Top Edge Highlight */}
         <div className="pointer-events-none absolute top-0 left-8 right-8 h-px edge-highlight" />
 
         {/* Browser Header Bar + Interactive Spring Tabs */}
@@ -190,7 +186,6 @@ export default function HeroWorkspaceStage() {
 
         {/* Crisp Interactive Application Viewport */}
         <div className="relative rounded-xl border border-white/[0.09] bg-[#f8fafc] overflow-hidden min-h-[370px] sm:min-h-[395px] text-[#132938]">
-          {/* Subtle Auto-Tour Progress Line at top of canvas */}
           <div className="h-[2px] w-full bg-[#e2e9ef] overflow-hidden">
             {!isPaused && (
               <motion.div
@@ -252,7 +247,7 @@ export default function HeroWorkspaceStage() {
                   </div>
 
                   <div className="rounded-lg bg-[#f4f7fa] border border-[#e2e9ef] p-2">
-                    <div className="text-[9px] font-mono text-[#556d7d]">R2 Vault Quota</div>
+                    <div className="text-[9px] font-mono text-[#556d7d]">Private Vault Quota</div>
                     <div className="mt-1 h-1.5 rounded-full bg-[#e2e9ef] overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
@@ -286,10 +281,10 @@ export default function HeroWorkspaceStage() {
                   {/* 4 Crisp Metric Cards */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {[
-                      { label: "Revenue (30d)", val: "$48,920", delta: "+24.8%", positive: true },
-                      { label: "Active leads", val: "38", delta: "+12 this wk", positive: true },
-                      { label: "Open deals", val: "14", delta: "$142k pipe", positive: true },
-                      { label: "Active orders", val: "19", delta: "98.4% SLA", positive: true },
+                      { label: "Revenue (30d)", val: "$48,920", delta: "+24.8%" },
+                      { label: "Active leads", val: "38", delta: "+12 this wk" },
+                      { label: "Open deals", val: "14", delta: "$142k pipe" },
+                      { label: "Active orders", val: "19", delta: "98.4% SLA" },
                     ].map((stat, i) => (
                       <motion.div
                         key={stat.label}
@@ -377,7 +372,7 @@ export default function HeroWorkspaceStage() {
                       <span className="col-span-3 text-right">Value</span>
                     </div>
                     {[
-                      { acct: "Nordic Apparel Co", stage: "Proposal · Meet", badge: "bg-[#eef5ff] text-[#0e6bfd]", val: "$42,800" },
+                      { acct: "Nordic Apparel Co", stage: "Proposal · Call", badge: "bg-[#eef5ff] text-[#0e6bfd]", val: "$42,800" },
                       { acct: "Meridian Textiles", stage: "Assembly · 78%", badge: "bg-[#e4f3ea] text-[#16a34a]", val: "$18,450" },
                       { acct: "Horizon Retail UK", stage: "Paid · Dispatch", badge: "bg-[#f1f5f9] text-[#132938]", val: "$29,600" },
                     ].map((row) => (
@@ -457,7 +452,7 @@ export default function HeroWorkspaceStage() {
                     <div className="sm:col-span-7 space-y-2">
                       <div className="inline-flex items-center gap-1.5 rounded bg-current/10 px-2 py-0.5 font-mono text-[9px]">
                         <CheckCircle2 className="size-3 text-[#16a34a]" />
-                        <span>atlasapparel.com · DNS Verified</span>
+                        <span>atlasapparel.com · Domain Verified</span>
                       </div>
                       <div className="text-base sm:text-lg font-semibold leading-tight">
                         Direct B2B manufacturing with instant tier pricing
@@ -483,7 +478,7 @@ export default function HeroWorkspaceStage() {
                   </div>
                 </motion.div>
 
-                {/* Google Places Verified Reviews Strip */}
+                {/* Customer Reviews Strip */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div className="rounded-lg border border-[#e2e9ef] bg-white p-3 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
@@ -492,10 +487,10 @@ export default function HeroWorkspaceStage() {
                       </div>
                       <div>
                         <div className="text-xs font-semibold text-[#132938] tabular-nums">
-                          4.9 / 5.0 Google Places
+                          4.9 / 5.0 Customer Reviews
                         </div>
                         <div className="text-[10px] text-[#556d7d]">
-                          Auto-synced verified buyer reviews
+                          Auto-synced verified buyer ratings
                         </div>
                       </div>
                     </div>
@@ -527,15 +522,15 @@ export default function HeroWorkspaceStage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-xs sm:text-sm font-semibold text-[#132938]">
-                      CRM Opportunities, Proposals &amp; Google Meet
+                      CRM Opportunities, Proposals &amp; Video Meetings
                     </div>
                     <div className="text-[10px] text-[#556d7d]">
-                      Qualify buyers, schedule Meet calls, negotiate advance terms &amp; convert in 1 click
+                      Qualify buyers, schedule meetings, negotiate advance terms &amp; convert in 1 click
                     </div>
                   </div>
                   <span className="inline-flex items-center gap-1 rounded-md border border-[#d5dfe7] bg-white px-2.5 py-1 text-[10px] font-medium text-[#132938]">
                     <Video className="size-3 text-[#0e6bfd]" />
-                    <span>Google Meet Connected</span>
+                    <span>Calendar Connected</span>
                   </span>
                 </div>
 
@@ -603,14 +598,14 @@ export default function HeroWorkspaceStage() {
                   ))}
                 </div>
 
-                {/* Live Google Meet Banner */}
+                {/* Live Video Meeting Banner */}
                 <div className="rounded-lg border border-[#dbeafe] bg-[#eff6ff] px-3.5 py-2.5 flex items-center justify-between text-[11px]">
                   <div className="flex items-center gap-2 text-[#132938]">
                     <Video className="size-3.5 text-[#0e6bfd]" />
                     <span className="font-medium">Sample review call · Nordic Apparel Co</span>
-                    <span className="text-[#556d7d] hidden sm:inline">· Today 15:00 PKT</span>
+                    <span className="text-[#556d7d] hidden sm:inline">· Today 15:00</span>
                   </div>
-                  <span className="font-mono text-[10px] text-[#0e6bfd]">Auto .ics invited</span>
+                  <span className="font-mono text-[10px] text-[#0e6bfd]">Calendar invite sent</span>
                 </div>
               </motion.div>
             )}
@@ -630,7 +625,7 @@ export default function HeroWorkspaceStage() {
                       Visual Business Floor Plan &amp; Configurable Workflows
                     </div>
                     <div className="text-[10px] text-[#556d7d]">
-                      Orders advance across custom departments with Kanban tasks &amp; optional R2 checkpoints
+                      Orders advance across custom departments with Kanban tasks &amp; sequential stage checkpoints
                     </div>
                   </div>
                   <span className="font-mono text-[10px] text-[#16a34a] bg-[#e4f3ea] px-2 py-1 rounded-md">
@@ -662,7 +657,7 @@ export default function HeroWorkspaceStage() {
                       lead: "Bilal Ahmed",
                       orders: 4,
                       pct: 100,
-                      batch: "ORD-401 · R2 Proof Verified",
+                      batch: "ORD-401 · Stage Proof Verified",
                     },
                   ].map((st, i) => (
                     <motion.div
@@ -706,13 +701,13 @@ export default function HeroWorkspaceStage() {
                   ))}
                 </div>
 
-                {/* Role Workspace Switcher Strip */}
+                {/* Live Floor Summary Strip */}
                 <div className="rounded-lg border border-[#e2e9ef] bg-white px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[10px]">
-                  <span className="font-medium text-[#132938]">Dedicated role portals:</span>
+                  <span className="font-medium text-[#132938]">Connected operations pipeline:</span>
                   <div className="flex items-center gap-2 font-mono">
-                    <span className="rounded bg-[#eef5ff] text-[#0e6bfd] px-2 py-0.5">/dashboard</span>
-                    <span className="rounded bg-[#f4f7fa] text-[#132938] px-2 py-0.5">/my-work</span>
-                    <span className="rounded bg-[#f4f7fa] text-[#132938] px-2 py-0.5">/qc-queue</span>
+                    <span className="rounded bg-[#eef5ff] text-[#0e6bfd] px-2 py-0.5">Order Intake</span>
+                    <span className="rounded bg-[#f4f7fa] text-[#132938] px-2 py-0.5">Floor Plan</span>
+                    <span className="rounded bg-[#f4f7fa] text-[#132938] px-2 py-0.5">Kanban Tasks</span>
                   </div>
                 </div>
               </motion.div>
@@ -721,7 +716,7 @@ export default function HeroWorkspaceStage() {
         </div>
       </motion.div>
 
-      {/* Floating Context Card 2: Cloudflare R2 & Role Matrix (Bottom-Left) */}
+      {/* Floating Context Card 2: Private Document Vault (Bottom-Left) */}
       <motion.div
         initial={{ opacity: 0, x: -16, y: 12 }}
         animate={{ opacity: 1, x: 0, y: 0 }}
@@ -733,14 +728,14 @@ export default function HeroWorkspaceStage() {
           <HardDrive className="size-4 stroke-[1.5]" />
         </div>
         <div>
-          <div className="text-[11px] font-medium leading-none">Cloudflare R2 Private Vault</div>
+          <div className="text-[11px] font-medium leading-none">Private Document Vault</div>
           <div className="text-[10px] font-mono text-[#8ba5b8] mt-1">
-            Isolated per tenant · 12-module ACL
+            Encrypted &amp; isolated per tenant
           </div>
         </div>
       </motion.div>
 
-      {/* Floating Context Card 3: Live Paddle & Revenue Momentum (Bottom-Right) */}
+      {/* Floating Context Card 3: Revenue & Ledger Momentum (Bottom-Right) */}
       <motion.div
         initial={{ opacity: 0, x: 16, y: 12 }}
         animate={{ opacity: 1, x: 0, y: 0 }}

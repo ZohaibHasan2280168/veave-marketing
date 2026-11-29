@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -17,7 +16,6 @@ import {
   CheckSquare,
   ShieldCheck,
   DollarSign,
-  Sliders,
   MessageSquare,
   HardDrive,
   Smartphone,
@@ -40,7 +38,6 @@ const ICON_MAP: Record<string, typeof Globe> = {
   CheckSquare,
   ShieldCheck,
   DollarSign,
-  Sliders,
   MessageSquare,
   HardDrive,
   Smartphone,
@@ -73,8 +70,8 @@ export default function PlatformScope() {
             transition={{ duration: 0.5, delay: 0.08 }}
             className="lg:col-span-5 text-[15px] text-[#556d7d] leading-relaxed"
           >
-            Eighteen connected modules across your public website, buyer CRM, Google Meet calendar,
-            order pipeline, team permissions, private Cloudflare R2 vault, and Paddle subscription
+            Seventeen connected modules across your public website, buyer CRM, video meeting
+            calendar, order pipeline, team messaging, Private Document Vault, and subscription
             billing.
           </motion.p>
         </div>
@@ -129,7 +126,7 @@ export default function PlatformScope() {
                           viewport={{ once: true, margin: "-40px" }}
                           transition={{ duration: 0.4, delay: (toolIdx % 2) * 0.06 }}
                         >
-                          <Link
+                          <a
                             href={`/features/${tool.slug}`}
                             className="group h-full flex flex-col justify-between rounded-xl bg-white hover:bg-[#f8fafc] border border-[#e2e9ef] hover:border-[#0e6bfd]/40 p-5 shadow-[0_2px_8px_rgba(19,41,56,0.03)] hover:shadow-[0_14px_30px_-10px_rgba(14,107,253,0.16)] hover:-translate-y-0.5 transition-all duration-200"
                           >
@@ -154,7 +151,7 @@ export default function PlatformScope() {
                               <span>Inspect module</span>
                               <ArrowRight className="size-3.5 stroke-[1.5] transition-transform group-hover:translate-x-1" />
                             </div>
-                          </Link>
+                          </a>
                         </motion.div>
                       );
                     })}
@@ -176,28 +173,28 @@ export default function PlatformScope() {
           <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-40" aria-hidden="true" />
           <div className="relative z-10">
             <div className="text-base font-semibold text-white">
-              All 18 modules are included in one multi-tenant workspace
+              All 17 modules are included in one multi-tenant workspace
             </div>
             <div className="text-xs sm:text-sm text-[#c6d6e1] mt-1">
-              Assign 7 role presets or customize access across the 12-module permission matrix with
-              zero per-module add-on fees.
+              Storefront website builder, buyer CRM, order pipeline, Private Document Vault, and
+              financial records—with zero per-module add-on fees.
             </div>
           </div>
 
           <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
-            <Link
+            <a
               href="/features"
               className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/[0.16] bg-white/[0.06] hover:bg-white/[0.12] px-4 text-xs font-medium text-white transition-colors"
             >
               <span>Explore all modules</span>
-            </Link>
-            <Link
+            </a>
+            <a
               href="/signup"
               className="group inline-flex h-10 items-center gap-2 rounded-lg bg-[#0e6bfd] hover:bg-[#0b5ad9] px-5 text-xs font-medium text-white shadow-md shadow-[#0e6bfd]/30 transition-all"
             >
               <span>Start 14-day free trial</span>
               <ArrowRight className="size-3.5 stroke-[1.5] transition-transform group-hover:translate-x-0.5" />
-            </Link>
+            </a>
           </div>
         </motion.div>
       </div>

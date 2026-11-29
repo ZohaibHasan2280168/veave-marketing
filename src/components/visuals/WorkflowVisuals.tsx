@@ -12,9 +12,9 @@ import {
   ShieldCheck,
   HardDrive,
   DollarSign,
-  Users,
   Lock,
   CreditCard,
+  MessageSquare,
 } from "lucide-react";
 
 interface WorkflowStageVisualProps {
@@ -34,14 +34,14 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
             </span>
             <span className="inline-flex items-center gap-1 rounded bg-[#e4f3ea] px-1.5 py-0.5 font-mono text-[10px] text-[#16a34a]">
               <CheckCircle2 className="size-3" />
-              DNS Verified
+              Domain Verified
             </span>
           </div>
           <span className="font-mono text-[10px] text-[#556d7d]">Theme: Nordic Slate · 4/5 pages</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
-          {/* Left: Public Hero & Google Reviews */}
+          {/* Left: Public Hero & Reviews */}
           <div className="sm:col-span-7 space-y-3">
             <motion.div
               initial={{ opacity: 0, y: 6 }}
@@ -65,7 +65,7 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
               </div>
             </motion.div>
 
-            {/* Live Google Places Review */}
+            {/* Live Verified Customer Review */}
             <motion.div
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
@@ -77,8 +77,8 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
                   <Star className="size-4 fill-current" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold tabular-nums">4.9 ★ · 128 Google Reviews</div>
-                  <div className="text-[10px] text-[#556d7d]">Synced via Google Places API</div>
+                  <div className="text-xs font-semibold tabular-nums">4.9 ★ · 128 Verified Reviews</div>
+                  <div className="text-[10px] text-[#556d7d]">Synced directly from Google Business</div>
                 </div>
               </div>
               <span className="font-mono text-[10px] text-[#16a34a]">Live widget</span>
@@ -144,14 +144,14 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
                 tone: "bg-[#f4f7fa] text-[#556d7d]",
               },
               {
-                title: "Google Meet discovery & sample review",
-                meta: "meet.google.com/vve-ops-904 · .ics sent to 3 attendees",
-                badge: "Google OAuth",
+                title: "Video discovery & sample review scheduled",
+                meta: "Video meeting link & calendar invite delivered to 3 attendees",
+                badge: "Calendar Sync",
                 tone: "bg-[#eff6ff] text-[#0e6bfd]",
               },
               {
                 title: "Counter-proposal accepted by buyer",
-                meta: "30% advance ($12,840) · 24-day lead time · R2 tech pack locked",
+                meta: "30% advance ($12,840) · 24-day lead time · Tech pack stored in Vault",
                 badge: "Ready to Convert",
                 tone: "bg-[#e4f3ea] text-[#16a34a]",
               },
@@ -174,7 +174,7 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
             ))}
           </div>
 
-          {/* Right: Google Meet & 1-Click Order Conversion Card */}
+          {/* Right: Video Meeting & 1-Click Order Conversion Card */}
           <div className="sm:col-span-5 flex flex-col justify-between gap-3">
             <motion.div
               initial={{ opacity: 0, y: 8 }}
@@ -184,10 +184,10 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
             >
               <div className="flex items-center gap-2 text-xs font-semibold text-[#132938]">
                 <Video className="size-4 text-[#0e6bfd]" />
-                <span>Calendar &amp; Meet Sync</span>
+                <span>Calendar &amp; Video Sync</span>
               </div>
               <p className="text-[10px] text-[#556d7d] leading-relaxed">
-                Two-way Google Calendar sync automatically generates Google Meet URLs and delivers
+                Two-way calendar sync automatically generates video meeting links and delivers
                 email invitations.
               </p>
               <div className="font-mono text-[10px] text-[#0e6bfd] bg-white rounded px-2 py-1 border border-[#dbeafe]">
@@ -207,7 +207,7 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
               </div>
               <div className="text-xs font-medium">Convert Won Deal → Active Order #410</div>
               <div className="text-[10px] text-[#c6d6e1]">
-                Copies specs, buyer account, payment terms &amp; R2 attachments automatically.
+                Copies specs, buyer account, payment terms &amp; vault attachments automatically.
               </div>
             </motion.div>
           </div>
@@ -238,7 +238,7 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
               status: "Completed",
               pct: 100,
               tone: "text-[#16a34a] bg-[#e4f3ea]",
-              detail: "3 R2 proof photos signed",
+              detail: "3 proof photos stored in Vault",
             },
             {
               num: "02",
@@ -254,7 +254,7 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
               status: "Queued",
               pct: 20,
               tone: "text-[#556d7d] bg-[#f1f5f9]",
-              detail: "Awaiting QC sign-off",
+              detail: "Awaiting stage verification",
             },
           ].map((stage, i) => (
             <motion.div
@@ -284,14 +284,14 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
           ))}
         </div>
 
-        {/* Role Portal & R2 Evidence Footer */}
+        {/* Kanban & Client Mobile Footer */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div className="rounded-lg border border-[#e2e9ef] bg-white p-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users className="size-4 text-[#0e6bfd]" />
+              <Layers className="size-4 text-[#0e6bfd]" />
               <div>
-                <div className="text-[11px] font-semibold">Dedicated Role Workspaces</div>
-                <div className="text-[10px] text-[#556d7d] font-mono">/dashboard · /my-work · /qc-queue</div>
+                <div className="text-[11px] font-semibold">Team Kanban Tasks Board</div>
+                <div className="text-[10px] text-[#556d7d]">Linked directly to active orders</div>
               </div>
             </div>
           </div>
@@ -310,17 +310,17 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
     );
   }
 
-  // Stage 04: Financials, Team Roles & Governance
+  // Stage 04: Financials, Team Chat & Private Document Vault
   return (
     <div className="rounded-xl bg-[#f8fafc] border border-white/15 p-4 sm:p-5 text-[#132938] space-y-3.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.45)]">
       <div className="flex items-center justify-between border-b border-[#e2e9ef] pb-2.5">
         <div className="flex items-center gap-2">
           <DollarSign className="size-4 stroke-[1.5] text-[#16a34a]" />
-          <span className="text-xs font-semibold">Financial Ledger, Role ACLs &amp; R2 Vault</span>
+          <span className="text-xs font-semibold">Financial Ledger, Team Chat &amp; Private Vault</span>
         </div>
         <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#0e6bfd] bg-[#eef5ff] px-2 py-0.5 rounded">
           <CreditCard className="size-3" />
-          Paddle Merchant-of-Record
+          Subscription Billing
         </span>
       </div>
 
@@ -346,21 +346,23 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
         ))}
       </div>
 
-      {/* Role Matrix + Cloudflare R2 Private Vault */}
+      {/* Real-Time Team Chat + Private Document Vault */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="rounded-xl border border-[#e2e9ef] bg-white p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold">12-Module Role Matrix</span>
-            <span className="font-mono text-[9px] text-[#556d7d]">7 Presets</span>
+            <span className="text-[11px] font-semibold flex items-center gap-1.5">
+              <MessageSquare className="size-3.5 text-[#0e6bfd]" />
+              Real-Time Team Chat
+            </span>
+            <span className="font-mono text-[9px] text-[#16a34a]">Online</span>
           </div>
           {[
-            { role: "Accountant", scope: "Records + Payroll", granted: true },
-            { role: "Sales Rep", scope: "Leads + Deals + Meet", granted: true },
-            { role: "Dept Supervisor", scope: "Floor Plan + Chat", granted: true },
-          ].map((r) => (
-            <div key={r.role} className="flex items-center justify-between text-[10px] py-1 border-t border-[#edf2f7]">
-              <span className="font-medium text-[#132938]">{r.role}</span>
-              <span className="font-mono text-[9px] text-[#0e6bfd]">{r.scope}</span>
+            { channel: "#order-410-nordic", msg: "Advance payment recorded in ledger" },
+            { channel: "#compliance-docs", msg: "Tax certificate locked in Vault" },
+          ].map((c) => (
+            <div key={c.channel} className="text-[10px] py-1 border-t border-[#edf2f7]">
+              <div className="font-mono text-[9px] text-[#0e6bfd]">{c.channel}</div>
+              <div className="text-[#556d7d] truncate">{c.msg}</div>
             </div>
           ))}
         </div>
@@ -369,15 +371,15 @@ export default function WorkflowStageVisual({ stageSlug }: WorkflowStageVisualPr
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <HardDrive className="size-3.5 text-[#9cc4ff]" />
-              <span className="text-[11px] font-medium">Cloudflare R2 Private Vault</span>
+              <span className="text-[11px] font-medium">Private Document Vault</span>
             </div>
             <Lock className="size-3 text-[#4cc38a]" />
           </div>
           <div className="font-mono text-[9px] text-[#9cb3c3] bg-[#091823] rounded px-2 py-1.5 border border-white/10 truncate">
-            weave-private/tenants/atlas/compliance/
+            private-vault/tenants/atlas/compliance/
           </div>
           <div className="flex items-center justify-between text-[10px] text-[#c6d6e1] pt-0.5">
-            <span>2FA TOTP &amp; Audit Logs</span>
+            <span>Two-Step Security &amp; Audit Logs</span>
             <span className="font-mono text-[#4cc38a]">Active</span>
           </div>
         </div>

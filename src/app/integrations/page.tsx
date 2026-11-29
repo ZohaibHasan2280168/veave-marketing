@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ChevronRight, ArrowRight, Layers, CheckCircle2, ShieldCheck } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { INTEGRATION_CATEGORIES } from "@/data/veaveData";
@@ -11,20 +10,20 @@ export default function IntegrationsPage() {
 
       <main className="flex-1">
         {/* Header */}
-        <section className="bg-[#122a38] text-white pt-20 pb-20 border-b border-white/10 relative overflow-hidden">
+        <section className="bg-[#0e2230] text-white pt-20 pb-20 border-b border-white/10 relative overflow-hidden">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 relative text-center flex flex-col items-center gap-4">
             <span className="font-mono text-xs text-[#9cc4ff]">
-              Connected platform architecture
+              Connected platform capabilities
             </span>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.02em] text-white leading-[1.12] max-w-3xl">
-              Connects with Google Workspace, Cloudflare R2 &amp; Paddle Billing
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-white leading-[1.12] max-w-3xl">
+              Built-in calendar sync, Private Document Vault &amp; subscription billing
             </h1>
 
             <p className="text-base text-[#c6d6e1] leading-relaxed max-w-2xl">
-              Veave integrates directly with Google Calendar, Google Meet, Google Places Reviews,
-              Cloudflare R2 private object storage, and Paddle Merchant-of-Record subscription
-              billing.
+              Veave connects calendar &amp; video meetings, verified customer reviews, encrypted
+              Private Document Vault storage, two-step account security, and automated subscription
+              billing into one platform.
             </p>
           </div>
         </section>
@@ -40,7 +39,7 @@ export default function IntegrationsPage() {
                 >
                   <div className="space-y-4">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#0e6bfd]">
-                      Category 0{idx + 1}
+                      Capability 0{idx + 1}
                     </span>
                     <h2 className="text-xl font-bold text-[#16303f]">{cat.name}</h2>
                     <p className="text-xs sm:text-[13px] text-[#587080] leading-relaxed">
@@ -49,7 +48,7 @@ export default function IntegrationsPage() {
 
                     <div className="pt-4 border-t border-[#e3eaef] space-y-2">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#16303f] block mb-2">
-                        Supported Platforms:
+                        Included capabilities:
                       </span>
                       {cat.partners.map((p, pIdx) => (
                         <div key={pIdx} className="flex items-center gap-2 text-xs font-semibold text-[#16303f]">
@@ -61,7 +60,7 @@ export default function IntegrationsPage() {
                   </div>
 
                   <div className="pt-6 mt-6 border-t border-[#e3eaef] text-xs font-semibold text-[#0e6bfd]">
-                    Native API Integration Active
+                    Included in Every Workspace
                   </div>
                 </div>
               ))}
@@ -70,27 +69,31 @@ export default function IntegrationsPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 px-4 sm:px-6 bg-[#0f2330] text-white">
+        <section className="py-16 px-4 sm:px-6 bg-[#0e2230] text-white">
           <div className="mx-auto w-full max-w-4xl text-center flex flex-col items-center gap-6">
-            <h2 className="text-2xl sm:text-3xl font-bold">
-              Need a custom apparel machinery or ERP integration?
+            <h2 className="text-2xl sm:text-3xl font-semibold">
+              Need help migrating your existing records?
             </h2>
             <p className="text-sm text-[#c6d6e1] max-w-xl">
-              Our engineering team builds custom webhooks and REST connectors for proprietary factory machinery, automated conveyors, and legacy ERP databases.
+              Start your 14-day free trial online or email{" "}
+              <a href="mailto:info@systemic.pk" className="text-[#9cc4ff] underline">
+                info@systemic.pk
+              </a>{" "}
+              for onboarding assistance.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link
+              <a
                 href="/signup"
                 className="rounded-lg bg-[#0e6bfd] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0b5ad9] transition-colors"
               >
                 Start 14-day free trial
-              </Link>
-              <Link
+              </a>
+              <a
                 href="/login"
                 className="rounded-lg border border-white/20 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors"
               >
                 Log in to workspace
-              </Link>
+              </a>
             </div>
           </div>
         </section>
@@ -100,4 +103,3 @@ export default function IntegrationsPage() {
     </div>
   );
 }
-

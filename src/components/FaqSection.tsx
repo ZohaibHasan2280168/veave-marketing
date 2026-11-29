@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, ArrowRight } from "lucide-react";
 import { VEAVE_FAQS } from "@/data/veaveData";
@@ -42,8 +41,8 @@ export default function FaqSection() {
             </h2>
 
             <p className="text-sm text-[#556d7d] leading-relaxed">
-              Straight answers on onboarding, CRM and storefront features, role permissions,
-              Cloudflare R2 document storage, and Paddle subscription billing.
+              Straight answers on onboarding, CRM and storefront features, order workflows, the
+              Private Document Vault, and subscription billing.
             </p>
 
             {/* Category Filter Buttons with layoutId Spring Pill */}
@@ -72,7 +71,7 @@ export default function FaqSection() {
               })}
             </div>
 
-            {/* Direct Action Card */}
+            {/* Direct Action Card (Multi-page navigation) */}
             <div className="mt-4 rounded-xl border border-[#e2e9ef] bg-[#f4f7fa] p-5 flex flex-col gap-2.5">
               <div className="text-xs font-semibold text-[#132938]">
                 Ready to set up your company workspace?
@@ -82,20 +81,20 @@ export default function FaqSection() {
                 today.
               </p>
               <div className="flex items-center gap-3 pt-1">
-                <Link
+                <a
                   href="/signup"
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0e6bfd] hover:underline"
                 >
                   <span>Start 14-day trial</span>
                   <ArrowRight className="size-3.5 stroke-[1.5]" />
-                </Link>
+                </a>
                 <span className="text-[#cbd5e1]">·</span>
-                <Link
+                <a
                   href="/login"
                   className="text-xs font-medium text-[#556d7d] hover:text-[#132938]"
                 >
                   Log in
-                </Link>
+                </a>
               </div>
             </div>
           </motion.div>

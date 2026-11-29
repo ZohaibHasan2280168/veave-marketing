@@ -1,19 +1,18 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
   CreditCard,
   ShieldCheck,
   HardDrive,
-  Sliders,
   Smartphone,
   Lock,
   CheckCircle2,
   Globe,
   FileCheck2,
+  MessageSquare,
 } from "lucide-react";
 import { fetchPublicPlans, type CommercialPlan } from "@/lib/veaveApi";
 import { formatMoneyFromMinor } from "@/lib/paddle";
@@ -97,15 +96,14 @@ export default function PricingValue() {
             transition={{ duration: 0.5, delay: 0.08 }}
             className="lg:col-span-5 text-[15px] text-[#556d7d] leading-relaxed"
           >
-            One predictable subscription powered by Paddle Billing. Start with a 14-day trial ($0.00
-            charged today) and scale across Base, Professional, or Enterprise tiers as your team
-            grows.
+            One predictable subscription with a 14-day free trial ($0.00 charged today). Scale
+            seamlessly across Base, Professional, or Enterprise tiers as your team grows.
           </motion.p>
         </div>
 
-        {/* Asymmetric Pinterest-Style Bento Grid */}
+        {/* Asymmetric Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Bento Card 1 (Span 7): Live Regional Paddle Pricing Card */}
+          {/* Bento Card 1 (Span 7): Live Regional Subscription Pricing Card */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -119,7 +117,7 @@ export default function PricingValue() {
               <div className="space-y-1.5">
                 <div className="inline-flex items-center gap-2 font-mono text-xs text-[#9cc4ff]">
                   <CreditCard className="size-3.5 stroke-[1.5]" />
-                  <span>Paddle Billing · Live regional catalog</span>
+                  <span>Subscription Billing · Live regional catalog</span>
                 </div>
                 <h3 className="text-xl font-semibold tracking-tight">
                   14-day trial ($0.00 due today) with automatic regional pricing
@@ -157,7 +155,7 @@ export default function PricingValue() {
               {plans.map((p) => {
                 const minor = region === "PK" ? p.pkMinor : p.globalMinor;
                 return (
-                  <Link
+                  <a
                     key={p.code}
                     href={`/signup?plan=${p.code}&interval=MONTH`}
                     className={`rounded-xl p-4 border transition-all hover:-translate-y-0.5 ${
@@ -183,22 +181,22 @@ export default function PricingValue() {
                     <div className="mt-2 text-[10px] font-mono text-[#4cc38a]">
                       $0.00 today · 14d trial
                     </div>
-                  </Link>
+                  </a>
                 );
               })}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/[0.08] text-xs">
               <span className="text-[#9cb3c3]">
-                Save 2 months on annual billing · Tax-compliant invoices via Paddle Customer Portal
+                Save 2 months on annual billing · Automated tax-compliant PDF invoices
               </span>
-              <Link
+              <a
                 href="/pricing"
                 className="inline-flex items-center gap-1.5 font-medium text-[#9cc4ff] hover:text-white transition-colors"
               >
                 <span>Compare full tiers</span>
                 <ArrowRight className="size-3.5" />
-              </Link>
+              </a>
             </div>
           </motion.div>
 
@@ -219,17 +217,17 @@ export default function PricingValue() {
                 Live isolated workspace in 4 guided steps
               </h3>
               <p className="text-xs text-[#556d7d] leading-relaxed">
-                No sales gatekeepers. Claim your subdomain, verify business profile &amp; compliance
-                documents, and activate your 14-day Paddle trial immediately.
+                No sales gatekeepers. Claim your subdomain, verify your business profile &amp;
+                compliance documents, and activate your 14-day free trial immediately.
               </p>
             </div>
 
             <div className="space-y-2.5">
               {[
-                { num: "01", label: "Identity & dedicated subdomain", tag: "{company}.veave.systemic.pk" },
-                { num: "02", label: "Business profile, employees & Tax IDs", tag: "NTN / EIN" },
-                { num: "03", label: "Compliance documents in Cloudflare R2", tag: "Encrypted" },
-                { num: "04", label: "Select plan & authorize $0.00 Paddle trial", tag: "Instant access" },
+                { num: "01", label: "Personal details & Google Sign-In", tag: "Owner identity" },
+                { num: "02", label: "Verify personal details via 6-digit OTP", tag: "Email OTP" },
+                { num: "03", label: "Business details & subdomain creation check", tag: "Instant or Admin review" },
+                { num: "04", label: "Private Document Vault & 14-day free trial", tag: "Instant access" },
               ].map((s) => (
                 <div
                   key={s.num}
@@ -248,16 +246,16 @@ export default function PricingValue() {
               ))}
             </div>
 
-            <Link
+            <a
               href="/signup"
               className="group inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#0e6bfd] hover:bg-[#0b5ad9] text-xs font-medium text-white transition-colors"
             >
               <span>Launch 4-step workspace onboarding</span>
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+            </a>
           </motion.div>
 
-          {/* Bento Card 3 (Span 3): Private Cloudflare R2 Vault */}
+          {/* Bento Card 3 (Span 3): Private Document Vault */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -269,18 +267,18 @@ export default function PricingValue() {
               <div className="flex size-10 items-center justify-center rounded-xl bg-[#eef5ff] text-[#0e6bfd]">
                 <HardDrive className="size-5 stroke-[1.5]" />
               </div>
-              <h3 className="text-[15px] font-semibold text-[#132938]">Cloudflare R2 Vault</h3>
+              <h3 className="text-[15px] font-semibold text-[#132938]">Private Document Vault</h3>
               <p className="text-xs text-[#556d7d] leading-relaxed">
-                Store trade licenses, tax registrations, tech packs, and operational evidence in
-                tenant-isolated R2 buckets.
+                Store trade licenses, tax registrations, tech packs, and operational evidence in an
+                encrypted, tenant-isolated Private Document Vault.
               </p>
             </div>
             <div className="rounded-lg bg-[#f4f7fa] border border-[#e2e9ef] px-2.5 py-2 font-mono text-[10px] text-[#132938] truncate">
-              tenants/&#123;slug&#125;/vault/
+              private-vault/tenants/&#123;slug&#125;/
             </div>
           </motion.div>
 
-          {/* Bento Card 4 (Span 3): 12-Module Role ACL Matrix */}
+          {/* Bento Card 4 (Span 3): Real-Time Team Chat */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -290,21 +288,21 @@ export default function PricingValue() {
           >
             <div className="space-y-2.5">
               <div className="flex size-10 items-center justify-center rounded-xl bg-[#eef5ff] text-[#0e6bfd]">
-                <Sliders className="size-5 stroke-[1.5]" />
+                <MessageSquare className="size-5 stroke-[1.5]" />
               </div>
-              <h3 className="text-[15px] font-semibold text-[#132938]">12-Module Role Matrix</h3>
+              <h3 className="text-[15px] font-semibold text-[#132938]">Real-Time Team Chat</h3>
               <p className="text-xs text-[#556d7d] leading-relaxed">
-                7 role presets (Sales, Accountant, Merchandiser, Supervisor, QC) with granular
-                module access controls.
+                Collaborate with colleagues across sales, operations, and finance with order-linked
+                threads and instant notifications.
               </p>
             </div>
             <div className="flex items-center gap-1.5 flex-wrap font-mono text-[10px]">
-              <span className="rounded bg-[#e4f3ea] text-[#16a34a] px-2 py-0.5">CRM: Write</span>
-              <span className="rounded bg-[#eef5ff] text-[#0e6bfd] px-2 py-0.5">Books: Read</span>
+              <span className="rounded bg-[#e4f3ea] text-[#16a34a] px-2 py-0.5">Live Threads</span>
+              <span className="rounded bg-[#eef5ff] text-[#0e6bfd] px-2 py-0.5">Instant Alerts</span>
             </div>
           </motion.div>
 
-          {/* Bento Card 5 (Span 3): Two-Step 2FA Security */}
+          {/* Bento Card 5 (Span 3): Account Security & Audit Logs */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -316,9 +314,11 @@ export default function PricingValue() {
               <div className="flex size-10 items-center justify-center rounded-xl bg-[#eef5ff] text-[#0e6bfd]">
                 <Lock className="size-5 stroke-[1.5]" />
               </div>
-              <h3 className="text-[15px] font-semibold text-[#132938]">2FA &amp; Tenant Isolation</h3>
+              <h3 className="text-[15px] font-semibold text-[#132938]">
+                Account Security &amp; Audit Logs
+              </h3>
               <p className="text-xs text-[#556d7d] leading-relaxed">
-                RFC 6238 Authenticator TOTP, Gmail OTP, single-use recovery codes, and strict
+                Two-step verification, single-use recovery codes, activity audit trails, and strict
                 subdomain tenant isolation.
               </p>
             </div>
@@ -362,14 +362,14 @@ export default function PricingValue() {
             </span>
             <span>Zero add-on module fees</span>
             <span>Month-to-month or annual</span>
-            <span>Cancel any time in Paddle Portal</span>
+            <span>Cancel any time in your Billing Portal</span>
           </div>
-          <Link
+          <a
             href="/login"
             className="font-medium text-[#0e6bfd] hover:underline shrink-0"
           >
             Already have a workspace? Log in →
-          </Link>
+          </a>
         </div>
       </div>
     </section>

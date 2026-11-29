@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -71,26 +70,24 @@ export default function UnifiedWorkflow() {
             className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-3"
           >
             <p className="text-[15px] text-[#556d7d] leading-relaxed">
-              Your storefront website, buyer CRM, Google Meet calendar, order pipeline, and financial
-              records share one database. Enter a lead or quote once and every downstream workspace
-              updates automatically.
+              Your storefront website, buyer CRM, video meeting calendar, order pipeline, and
+              financial records share one database. Enter a lead or quote once and every downstream
+              workspace updates automatically.
             </p>
           </motion.div>
         </div>
 
-        {/* Restored Animated Horizontal Process Timeline */}
+        {/* Animated Horizontal Process Timeline */}
         <div
           className="relative mb-8"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* Base Continuous Connector Track Line */}
           <div
             className="hidden lg:block absolute top-[30px] left-[12%] right-[12%] h-[2px] bg-[#d5dfe7] z-0 pointer-events-none"
             aria-hidden="true"
           />
 
-          {/* Animated Active Connector Beam (Progresses Left to Right) */}
           <div className="hidden lg:block absolute top-[30px] left-[12%] right-[12%] h-[2px] z-0 pointer-events-none">
             <motion.div
               className="h-full bg-[#0e6bfd] rounded-full shadow-[0_0_12px_rgba(14,107,253,0.45)]"
@@ -100,7 +97,6 @@ export default function UnifiedWorkflow() {
             />
           </div>
 
-          {/* 4 Interactive Stage Nodes */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
             {WORKFLOW_STAGES.map((stage, idx) => {
               const Icon = STAGE_ICONS[idx % STAGE_ICONS.length];
@@ -114,7 +110,6 @@ export default function UnifiedWorkflow() {
                   onClick={() => setActiveIndex(idx)}
                   className="group flex flex-col items-start lg:items-center text-left lg:text-center cursor-pointer focus:outline-hidden"
                 >
-                  {/* Animated Icon Tile */}
                   <motion.div
                     animate={{
                       y: isSelected ? -4 : 0,
@@ -166,7 +161,7 @@ export default function UnifiedWorkflow() {
           </div>
         </div>
 
-        {/* Dark Architectural Active Stage Showcase Box (Restored high-contrast rhythm) */}
+        {/* Dark Architectural Active Stage Showcase Box */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -176,11 +171,9 @@ export default function UnifiedWorkflow() {
           onMouseLeave={() => setIsPaused(false)}
           className="relative rounded-2xl sm:rounded-3xl bg-[#0e2230] border border-white/[0.12] p-6 sm:p-8 lg:p-10 shadow-[0_28px_64px_-16px_rgba(9,24,35,0.45)] overflow-hidden"
         >
-          {/* Crisp Top Edge Highlight + Blueprint Texture */}
           <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-45" aria-hidden="true" />
           <div className="pointer-events-none absolute top-0 left-12 right-12 h-px edge-highlight" aria-hidden="true" />
 
-          {/* Subtle Autoplay Status Bar */}
           <div className="relative z-10 flex items-center justify-between pb-5 mb-6 border-b border-white/[0.08]">
             <div className="flex items-center gap-2.5 font-mono text-xs text-[#c6d6e1]">
               <span className="rounded bg-[#0e6bfd] px-2 py-0.5 text-white font-semibold tabular-nums">
@@ -227,7 +220,6 @@ export default function UnifiedWorkflow() {
 
                   <p className="text-sm text-[#c6d6e1] leading-relaxed">{activeStage.fullDesc}</p>
 
-                  {/* Capabilities Checklist */}
                   <div className="space-y-2 pt-3 border-t border-white/[0.1]">
                     {activeStage.checkpoints.map((cp) => (
                       <div key={cp} className="flex items-start gap-2.5 text-xs text-[#dbe7f0]">
@@ -237,7 +229,6 @@ export default function UnifiedWorkflow() {
                     ))}
                   </div>
 
-                  {/* Metrics Row */}
                   <div className="grid grid-cols-3 gap-3 pt-3 border-t border-white/[0.1]">
                     {activeStage.metrics.map((m) => (
                       <div key={m.label}>
@@ -249,21 +240,21 @@ export default function UnifiedWorkflow() {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Actions */}
+              {/* Actions (Multi-page navigation) */}
               <div className="flex flex-wrap items-center gap-3 pt-6">
-                <Link
+                <a
                   href={`/workflows/${activeStage.slug}`}
                   className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0e6bfd] hover:bg-[#0b5ad9] px-4 text-xs font-medium text-white shadow-md shadow-[#0e6bfd]/30 transition-all active:scale-[0.98]"
                 >
                   <span>Inspect stage details</span>
                   <ArrowRight className="size-3.5 stroke-[1.5]" />
-                </Link>
-                <Link
+                </a>
+                <a
                   href="/signup"
                   className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/[0.16] bg-white/[0.06] hover:bg-white/[0.12] px-4 text-xs font-medium text-white transition-colors"
                 >
                   <span>Start 14-day free trial</span>
-                </Link>
+                </a>
               </div>
             </div>
 

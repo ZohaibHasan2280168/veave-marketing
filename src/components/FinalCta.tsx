@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Globe, Lock } from "lucide-react";
 
@@ -72,8 +71,8 @@ export default function FinalCta() {
           transition={{ duration: 0.5, delay: 0.12 }}
           className="text-[15px] sm:text-base text-[#c6d6e1] max-w-xl leading-relaxed"
         >
-          Claim your subdomain, enter your business profile and compliance documents, and activate
-          your 14-day trial on Base, Professional, or Enterprise via Paddle Billing.
+          Claim your subdomain, enter your business profile and compliance documents in your Private
+          Document Vault, and activate your 14-day trial on Base, Professional, or Enterprise.
         </motion.p>
 
         <motion.div
@@ -83,19 +82,19 @@ export default function FinalCta() {
           transition={{ duration: 0.5, delay: 0.18 }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2"
         >
-          <Link
+          <a
             href="/signup"
             className="group inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#0e6bfd] hover:bg-[#0b5ad9] text-white font-medium text-sm px-6 shadow-[0_12px_28px_-6px_rgba(14,107,253,0.55)] transition-all active:scale-[0.98]"
           >
             <span>Start 14-day free trial</span>
             <ArrowRight className="size-4 stroke-[1.5] transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <Link
+          </a>
+          <a
             href="/login"
             className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/[0.16] bg-white/[0.06] hover:bg-white/[0.12] text-white font-medium text-sm px-6 transition-colors"
           >
             <span>Log in to workspace</span>
-          </Link>
+          </a>
         </motion.div>
 
         <div className="font-mono text-xs text-[#8ba5b8] tabular-nums pt-1">

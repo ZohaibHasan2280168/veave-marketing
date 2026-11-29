@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
 import {
   ChevronRight,
   ArrowRight,
@@ -41,16 +40,16 @@ export default async function WorkflowDetailPage({
 
       <main className="flex-1">
         {/* Header */}
-        <section className="bg-[#122a38] text-white py-16 border-b border-white/[0.08]">
+        <section className="bg-[#0e2230] text-white py-16 border-b border-white/[0.08]">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#8fa9bb] mb-4">
-              <Link href="/" className="hover:text-white transition-colors">
+              <a href="/" className="hover:text-white transition-colors">
                 Home
-              </Link>
+              </a>
               <ChevronRight className="size-3.5 stroke-[1.5]" />
-              <Link href="/workflows" className="hover:text-white transition-colors">
+              <a href="/workflows" className="hover:text-white transition-colors">
                 How it works
-              </Link>
+              </a>
               <ChevronRight className="size-3.5 stroke-[1.5]" />
               <span className="text-white">
                 Step {stage.stepNumber}: {stage.title}
@@ -59,11 +58,11 @@ export default async function WorkflowDetailPage({
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6 flex flex-col items-start gap-4">
-                <span className="inline-flex items-center gap-2 rounded-md bg-[#0d1f2b] border border-white/[0.1] px-3 py-1 font-mono text-xs text-[#9cc4ff]">
+                <span className="inline-flex items-center gap-2 rounded-md bg-[#091823] border border-white/[0.1] px-3 py-1 font-mono text-xs text-[#9cc4ff]">
                   Step {stage.stepNumber} · {stage.department}
                 </span>
 
-                <h1 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-white leading-[1.12]">
+                <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-white leading-[1.12]">
                   {stage.title}
                 </h1>
 
@@ -80,7 +79,7 @@ export default async function WorkflowDetailPage({
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-xl border border-white/[0.1] bg-[#0d1f2b] p-3">
+                <div className="rounded-xl border border-white/[0.1] bg-[#091823] p-3">
                   <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-white border border-white/[0.08]">
                     <Image
                       src={stage.screenshot}
@@ -138,19 +137,19 @@ export default async function WorkflowDetailPage({
               <div className="rounded-xl border border-[#e3eaef] bg-white p-6 flex flex-col gap-3">
                 <div className="flex items-center gap-2 text-xs font-medium text-[#16303f]">
                   <ShieldCheck className="size-4 stroke-[1.5] text-[#0e6bfd]" />
-                  <span>Connected to Cloudflare R2 &amp; Paddle Billing</span>
+                  <span>Connected to Private Document Vault &amp; Subscription Billing</span>
                 </div>
                 <p className="text-xs text-[#587080] leading-relaxed">
                   All records, documents, and attachments in this stage are scoped to your tenant
-                  subdomain and protected by role-based access control.
+                  subdomain and protected inside your encrypted Private Document Vault.
                 </p>
-                <Link
+                <a
                   href="/signup"
                   className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-[#0e6bfd] text-white text-xs font-medium hover:bg-[#0b5ad9] transition-colors mt-1"
                 >
                   <span>Start 14-day free trial</span>
                   <ArrowRight className="size-3.5 stroke-[1.5]" />
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -160,7 +159,7 @@ export default async function WorkflowDetailPage({
         <section className="py-8 px-4 sm:px-6 bg-white border-b border-[#e3eaef]">
           <div className="mx-auto w-full max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
             {prevStage ? (
-              <Link
+              <a
                 href={`/workflows/${prevStage.slug}`}
                 className="inline-flex items-center gap-2 text-xs font-medium text-[#587080] hover:text-[#0e6bfd]"
               >
@@ -168,17 +167,17 @@ export default async function WorkflowDetailPage({
                 <span>
                   Previous: Step {prevStage.stepNumber} · {prevStage.title}
                 </span>
-              </Link>
+              </a>
             ) : (
               <div />
             )}
 
-            <Link href="/workflows" className="font-mono text-xs text-[#0e6bfd] hover:underline">
+            <a href="/workflows" className="font-mono text-xs text-[#0e6bfd] hover:underline">
               All 4 lifecycle stages
-            </Link>
+            </a>
 
             {nextStage ? (
-              <Link
+              <a
                 href={`/workflows/${nextStage.slug}`}
                 className="inline-flex items-center gap-2 text-xs font-medium text-[#16303f] hover:text-[#0e6bfd]"
               >
@@ -186,7 +185,7 @@ export default async function WorkflowDetailPage({
                   Next: Step {nextStage.stepNumber} · {nextStage.title}
                 </span>
                 <ArrowRight className="size-3.5 stroke-[1.5]" />
-              </Link>
+              </a>
             ) : (
               <div />
             )}

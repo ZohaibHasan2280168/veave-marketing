@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Veave | The Complete Multi-Tenant CRM, Storefront & Operations Platform",
   description:
-    "Run your storefront website, buyer CRM, Google Meet appointments, sales opportunities, production orders, visual floor plan, financial records, and Paddle billing from one isolated workspace.",
+    "Run your storefront website, buyer CRM, video appointments, sales opportunities, production orders, visual floor plan, Private Document Vault, and financial records from one isolated workspace.",
   icons: {
     icon: "/assets/veave/brand/veave-icon-primary.svg",
   },

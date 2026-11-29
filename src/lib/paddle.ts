@@ -143,6 +143,9 @@ export async function getPaddleInstance(overrides?: {
           console.warn("[Paddle]", event.detail);
         } else if (event?.name === "checkout.error" || event?.name === "checkout.payment.error") {
           console.error("[Paddle]", event.name, event.code, event.detail);
+          window.dispatchEvent(
+            new CustomEvent("veave:paddle-checkout-error", { detail: event })
+          );
         }
       },
     });
@@ -247,6 +250,7 @@ export async function openTrialCheckout(options: {
       variant: "one-page",
       theme: options.theme || "light",
       allowLogout: false,
+      showAddTaxId: false,
     },
   });
 }

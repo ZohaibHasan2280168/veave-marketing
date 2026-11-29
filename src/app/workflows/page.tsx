@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, ArrowRight, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -12,24 +11,25 @@ export default function WorkflowsIndexPage() {
 
       <main className="flex-1">
         {/* Header */}
-        <section className="bg-[#122a38] text-white py-16 border-b border-white/[0.08]">
+        <section className="bg-[#0e2230] text-white py-16 border-b border-white/[0.08]">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#8fa9bb] mb-4">
-              <Link href="/" className="hover:text-white transition-colors">
+              <a href="/" className="hover:text-white transition-colors">
                 Home
-              </Link>
+              </a>
               <ChevronRight className="size-3.5 stroke-[1.5]" />
               <span className="text-white">End-to-end lifecycle</span>
             </div>
 
             <div className="max-w-3xl flex flex-col items-start gap-3">
               <span className="font-mono text-xs text-[#9cc4ff]">Complete business lifecycle</span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.02em] text-white leading-[1.12]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-white leading-[1.12]">
                 One record follows every customer from storefront inquiry to payment
               </h1>
               <p className="text-base text-[#c6d6e1] leading-relaxed">
-                See how Veave connects your public website, buyer CRM, Google Meet appointments,
-                sales opportunities, order pipeline, and financial ledger into one continuous flow.
+                See how Veave connects your public website, buyer CRM, video appointments, sales
+                opportunities, order pipeline, Private Document Vault, and financial ledger into one
+                continuous flow.
               </p>
             </div>
           </div>
@@ -67,19 +67,19 @@ export default function WorkflowsIndexPage() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <Link
+                    <a
                       href={`/workflows/${stage.slug}`}
                       className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0e6bfd] px-4 text-xs font-medium text-white hover:bg-[#0b5ad9] transition-colors"
                     >
                       <span>Inspect stage details</span>
                       <ArrowRight className="size-3.5 stroke-[1.5]" />
-                    </Link>
-                    <Link
+                    </a>
+                    <a
                       href="/signup"
                       className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#dbe4ea] bg-white px-4 text-xs font-medium text-[#16303f] hover:bg-[#f3f6f8] transition-colors"
                     >
                       <span>Start 14-day free trial</span>
-                    </Link>
+                    </a>
                   </div>
                 </div>
 
@@ -99,28 +99,28 @@ export default function WorkflowsIndexPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 px-4 sm:px-6 bg-[#122a38] text-white border-t border-white/[0.08]">
+        <section className="py-16 px-4 sm:px-6 bg-[#0e2230] text-white border-t border-white/[0.08]">
           <div className="mx-auto w-full max-w-4xl text-center flex flex-col items-center gap-5">
-            <h2 className="text-2xl sm:text-3xl font-medium">
+            <h2 className="text-2xl sm:text-3xl font-semibold">
               Ready to run your entire business on one platform?
             </h2>
             <p className="text-sm text-[#c6d6e1] max-w-xl">
-              Launch your subdomain workspace in minutes and start your 14-day trial via Paddle
-              Billing.
+              Launch your subdomain workspace in minutes and start your 14-day free trial ($0.00 due
+              today).
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link
+              <a
                 href="/signup"
                 className="inline-flex h-10 items-center rounded-lg bg-[#0e6bfd] px-5 text-sm font-medium text-white hover:bg-[#0b5ad9] transition-colors"
               >
                 Start 14-day free trial
-              </Link>
-              <Link
+              </a>
+              <a
                 href="/login"
                 className="inline-flex h-10 items-center rounded-lg border border-white/[0.14] bg-[#1a3546] px-5 text-sm font-medium text-white hover:bg-[#214156] transition-colors"
               >
                 Log in to workspace
-              </Link>
+              </a>
             </div>
           </div>
         </section>

@@ -61,11 +61,13 @@ export interface PublicBillingConfig {
 }
 
 export interface OnboardingStartPayload {
+  verificationToken?: string;
+  authMethod?: "EMAIL_OTP" | "GOOGLE";
   companyName: string;
   desiredSlug: string;
   ownerName: string;
   ownerEmail: string;
-  password: string;
+  password?: string;
   phone?: string;
   location: string;
   countryCode: string;
@@ -210,17 +212,144 @@ export async function resolveWorkspace(identifier: string): Promise<{
   return data;
 }
 
+export interface OperationTimings {
+  operation?: string;
+  totalMs?: number;
+  clientMs?: number;
+  breakdown?: Record<string, number>;
+}
+
+export interface OnboardingApiError extends Error {
+  field?: string;
+  alreadyInUse?: boolean;
+  workspaceSlug?: string;
+  timings?: OperationTimings;
+}
+
+function createApiError(
+  message: string,
+  data: Record<string, unknown>,
+  clientMs: number
+): OnboardingApiError {
+  const err = new Error(message) as OnboardingApiError;
+  if (typeof data?.field === "string") err.field = data.field;
+  if (typeof data?.alreadyInUse === "boolean") err.alreadyInUse = data.alreadyInUse;
+  if (typeof data?.workspaceSlug === "string") err.workspaceSlug = data.workspaceSlug;
+  const serverTimings = (data?.timings as OperationTimings) || {};
+  err.timings = { ...serverTimings, clientMs };
+  return err;
+}
+
+export async function sendOnboardingOtp(params: {
+  ownerName: string;
+  ownerEmail: string;
+  phone?: string;
+}): Promise<{
+  success: boolean;
+  emailDelivered: boolean;
+  otpChallengeToken: string;
+  devOtpCode?: string;
+  timings?: OperationTimings;
+  message: string;
+}> {
+  const t0 = performance.now();
+  const res = await fetch(`${getApiBaseUrl()}/public/onboarding/send-otp`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(params),
+  });
+  const clientMs = Math.round(performance.now() - t0);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw createApiError(data?.message || "Could not send verification code", data, clientMs);
+  }
+  return {
+    ...data,
+    timings: { ...(data?.timings || {}), clientMs },
+  };
+}
+
+export async function verifyOnboardingOtp(params: {
+  ownerEmail: string;
+  otp: string;
+  otpChallengeToken: string;
+  ownerName?: string;
+  phone?: string;
+}): Promise<{
+  success: boolean;
+  verified: boolean;
+  verificationToken: string;
+  ownerEmail: string;
+  ownerName: string;
+  timings?: OperationTimings;
+  message: string;
+}> {
+  const t0 = performance.now();
+  const res = await fetch(`${getApiBaseUrl()}/public/onboarding/verify-otp`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(params),
+  });
+  const clientMs = Math.round(performance.now() - t0);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw createApiError(data?.message || "Invalid verification code", data, clientMs);
+  }
+  return {
+    ...data,
+    timings: { ...(data?.timings || {}), clientMs },
+  };
+}
+
+export async function verifyOnboardingGoogle(params: {
+  credential?: string;
+  accessToken?: string;
+}): Promise<{
+  success: boolean;
+  verified: boolean;
+  authMethod: "GOOGLE";
+  ownerName: string;
+  ownerEmail: string;
+  picture?: string;
+  verificationToken: string;
+  timings?: OperationTimings;
+  message: string;
+  alreadyHasWorkspace?: boolean;
+  workspaceSlug?: string;
+}> {
+  const t0 = performance.now();
+  const res = await fetch(`${getApiBaseUrl()}/public/onboarding/google-verify`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(params),
+  });
+  const clientMs = Math.round(performance.now() - t0);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw createApiError(data?.message || "Could not verify Google account", data, clientMs);
+  }
+  return {
+    ...data,
+    timings: { ...(data?.timings || {}), clientMs },
+  };
+}
+
 export async function startOnboarding(payload: OnboardingStartPayload) {
+  const t0 = performance.now();
   const res = await fetch(`${getApiBaseUrl()}/public/onboarding/start`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
+  const clientMs = Math.round(performance.now() - t0);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data?.message || "Could not create workspace profile");
+    throw createApiError(data?.message || "Could not create workspace profile", data, clientMs);
   }
-  return data;
+  return {
+    ...data,
+    timings: { ...(data?.timings || {}), clientMs },
+  };
 }
 
 export async function uploadOnboardingDocument(
@@ -268,7 +397,26 @@ export async function prepareOnboardingPaddleCheckout(
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data?.message || "Could not prepare Paddle Checkout");
+    throw new Error(data?.message || "Could not prepare trial checkout");
+  }
+  return data;
+}
+
+export async function completeOnboardingCheckout(
+  accessToken: string,
+  params: { transactionId?: string; planCode?: string; interval?: "MONTH" | "YEAR" }
+) {
+  const res = await fetch(`${getApiBaseUrl()}/public/onboarding/checkout-complete`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify(params),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data?.message || "Could not finalize trial activation");
   }
   return data;
 }

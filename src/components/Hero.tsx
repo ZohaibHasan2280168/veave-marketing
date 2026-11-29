@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import HeroWorkspaceStage from "@/components/visuals/HeroWorkspaceStage";
@@ -51,31 +50,31 @@ export default function Hero() {
               transition={{ duration: 0.55, delay: 0.16, ease: EASE_OUT }}
               className="text-[15px] sm:text-[16px] text-[#c6d6e1] leading-relaxed mb-7 max-w-lg"
             >
-              Publish your public website, capture leads, meet buyers on Google Meet, negotiate
+              Publish your public website, capture leads, meet buyers on video calls, negotiate
               opportunities, route orders across configurable departments, and manage financial
               records inside your own isolated workspace.
             </motion.p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Primary & Secondary CTAs (Full multi-page navigation) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24, ease: EASE_OUT }}
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto"
             >
-              <Link
+              <a
                 href="/signup"
                 className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#0e6bfd] hover:bg-[#0b5ad9] text-white font-medium text-[14px] px-5 shadow-[0_10px_24px_-6px_rgba(14,107,253,0.55)] transition-all active:scale-[0.98]"
               >
                 <span>Start 14-day free trial</span>
                 <ArrowRight className="size-4 stroke-[1.5] transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <Link
+              </a>
+              <a
                 href="/login"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-white/[0.15] bg-white/[0.06] hover:bg-white/[0.11] text-white font-medium text-[14px] px-5 transition-all active:scale-[0.98]"
               >
                 <span>Log in to workspace</span>
-              </Link>
+              </a>
             </motion.div>
 
             {/* Trial Terms Reassurance */}
@@ -86,10 +85,10 @@ export default function Hero() {
               className="mt-4 flex items-center gap-2 text-xs text-[#9cb3c3] font-mono tabular-nums"
             >
               <CheckCircle2 className="size-3.5 stroke-[1.5] text-[#4cc38a] shrink-0" />
-              <span>14-day trial via Paddle Billing · $0.00 due today · Cancel any time</span>
+              <span>14-day free trial · $0.00 due today · Cancel any time</span>
             </motion.div>
 
-            {/* Concrete System Facts */}
+            {/* Concrete System Facts (No tech-stack or role matrix jargon) */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -98,21 +97,21 @@ export default function Hero() {
             >
               <div>
                 <div className="text-base sm:text-lg font-semibold text-white tabular-nums">
-                  18 modules
+                  17 modules
                 </div>
                 <div className="text-xs text-[#8ba5b8] mt-0.5">CRM, site, orders &amp; ledger</div>
               </div>
               <div>
                 <div className="text-base sm:text-lg font-semibold text-white tabular-nums">
-                  7 role presets
+                  12 themes
                 </div>
-                <div className="text-xs text-[#8ba5b8] mt-0.5">12-module ACL matrix</div>
+                <div className="text-xs text-[#8ba5b8] mt-0.5">Public storefront &amp; custom domain</div>
               </div>
               <div>
-                <div className="text-base sm:text-lg font-semibold text-white tabular-nums">
-                  500 GB R2
+                <div className="text-base sm:text-lg font-semibold text-white">
+                  Private Document Vault
                 </div>
-                <div className="text-xs text-[#8ba5b8] mt-0.5">Private document vault</div>
+                <div className="text-xs text-[#8ba5b8] mt-0.5">Encrypted tenant file storage</div>
               </div>
             </motion.div>
           </div>
