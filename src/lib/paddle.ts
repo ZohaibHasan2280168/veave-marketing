@@ -250,7 +250,6 @@ export async function openTrialCheckout(options: {
       variant: "one-page",
       theme: options.theme || "light",
       allowLogout: false,
-      showAddTaxId: false,
     },
   });
 }

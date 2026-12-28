@@ -5,44 +5,6 @@ import { Eye, EyeOff, AlertCircle, Loader2 } from "lucide-react";
 import { buildWorkspaceUrl, getDisplayRootDomain } from "@/lib/veaveApi";
 
 function getApiBase(): string {
-  const handleTwoFactorSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!twoFactorState || !twoFactorCode.trim()) {
-      setErrorMsg("Please enter your verification code.");
-      return;
-    }
-
-    setErrorMsg("");
-    setLoading(true);
-    try {
-      const res = await fetch(`${getApiBase()}/auth/2fa/login/verify`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          twoFactorToken: twoFactorState.twoFactorToken,
-          code: twoFactorCode.trim(),
-          method: twoFactorState.method,
-        }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setErrorMsg(data?.message || "Invalid verification code.");
-        return;
-      }
-
-      completeLoginRedirect(data);
-    } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "Unable to verify 2FA code. Please try again.";
-      setErrorMsg(msg);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api"
   ).replace(/\/+$/, "");
